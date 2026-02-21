@@ -1,0 +1,37 @@
+{
+  "name": "saucedemo-playwright-bdd",
+  "version": "1.0.0",
+  "description": "Playwright + Cucumber BDD (TypeScript, POM) for Sauce Demo",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "cucumber-js --world-parameters '{\"headless\":false}'",
+    "test:debug": "cucumber-js --world-parameters '{\"headless\":false,\"slowMo\":250}' --parallel 1",
+    "clean": "rimraf dist reports",
+    "prepare": "npx playwright install chromium"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "typescript",
+    "pom",
+    "saucedemo"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.4.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.0",
+    "dotenv": "^17.3.1",
+    "playwright": "^1.58.2",
+    "rimraf": "^5.0.10",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}
