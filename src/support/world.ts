@@ -2,6 +2,10 @@ import { IWorldOptions, setWorldConstructor, World } from '@cucumber/cucumber';
 import { Browser, BrowserContext, Page } from 'playwright';
 import type { LoginPage } from '../pages/login.page';
 import type { InventoryPage } from '../pages/inventory.page';
+import type { CartPage } from '../pages/cart.page';
+import type { CheckoutInfoPage } from '../pages/checkout-info.page';
+import type { CheckoutOverviewPage } from '../pages/checkout-overview.page';
+import type { CheckoutCompletePage } from '../pages/checkout-complete.page';
 
 export interface UserCredentials {
   username: string;
@@ -26,6 +30,11 @@ export class PlaywrightWorld extends World {
   defaultUser: UserCredentials;
   loginPage?: LoginPage;
   inventoryPage?: InventoryPage;
+  cartPage?: CartPage;
+  checkoutInfoPage?: CheckoutInfoPage;
+  checkoutOverviewPage?: CheckoutOverviewPage;
+  checkoutCompletePage?: CheckoutCompletePage;
+  lastAddedProduct?: string;
 
   constructor(options: IWorldOptions) {
     super(options);
